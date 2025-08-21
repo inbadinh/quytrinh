@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quy Trình Hoạt Động Công Ty In Ấn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            overflow: hidden;
+            font-size: 20px;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 30px;
+            color: #2c3e50;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide h1 {
+            font-size: 4em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #e74c3c, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .slide h2 {
+            font-size: 3.2em;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            color: #2c3e50;
+            font-weight: 800;
+        }
+
+        .slide h3 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 3px solid rgba(52, 73, 94, 0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            font-size: 1.1em;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .highlight {
+            background: rgba(241, 196, 15, 0.4);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 800;
+            color: #2c3e50;
+            border: 2px solid #f1c40f;
+            font-size: 1.05em;
+            margin: 15px 0;
+        }
+
+        .emoji-header {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: 900;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(44, 62, 80, 0.9);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            min-width: 100px;
+            text-transform: uppercase;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(44, 62, 80, 0.9);
+            padding: 15px 20px;
+            border-radius: 30px;
+            font-size: 1.3em;
+            z-index: 1000;
+            color: white;
+            font-weight: 800;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+        }
+
+        .process-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .process-step {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 20px 25px;
+            border: 3px solid rgba(52, 73, 94, 0.3);
+            font-size: 1.3em;
+            font-weight: 800;
+            text-align: center;
+            min-width: 180px;
+            color: #2c3e50;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .process-arrow {
+            font-size: 2em;
+            color: #2c3e50;
+            font-weight: 900;
+        }
+
+        .title-slide {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .title-slide h1 {
+            color: white;
+            text-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+        }
+
+        .title-slide .content-section {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c3e50;
+        }
+
+        .department-slide {
+            background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+        }
+
+        .process-slide {
+            background: linear-gradient(135deg, #d5dbdb 0%, #85929e 100%);
+        }
+
+        .kpi-slide {
+            background: linear-gradient(135deg, #f8f9fa 0%, #dee2e6 100%);
+        }
+
+        .accounting-slide {
+            background: linear-gradient(135deg, #e9ecef 0%, #adb5bd 100%);
+        }
+
+        .overview-slide {
+            background: linear-gradient(135deg, #f1f2f6 0%, #ced6e0 100%);
+        }
+
+        .small-text {
+            font-size: 1em;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        .indent {
+            margin-left: 40px;
+        }
+
+        .bold {
+            font-weight: 900;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 25px;
+                font-size: 18px;
+            }
+            
+            .slide h1 {
+                font-size: 3em;
+            }
+            
+            .slide h2 {
+                font-size: 2.5em;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+                font-size: 16px;
+            }
+            
+            .slide h1 {
+                font-size: 2.5em;
+            }
+            
+            .slide h2 {
+                font-size: 2em;
+            }
+            
+            .navigation {
+                bottom: 20px;
+                padding: 10px 18px;
+                gap: 12px;
+            }
+            
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 0.85em;
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">15</span>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>🏢 QUY TRÌNH HOẠT ĐỘNG</h1>
+            <h1>CÔNG TY IN ẤN</h1>
+            <div class="content-section" style="margin-top: 40px; font-size: 1.5em;">
+                <p style="font-weight: 800; font-size: 1.2em;">Hệ thống quản lý 5 phòng ban chuyên nghiệp</p>
+                <p style="margin-top: 20px; font-size: 1em; font-weight: 600;">Quy trình từ thiết kế đến giao hàng</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Overview -->
+        <div class="slide overview-slide">
+            <h2>🏭 TỔNG QUAN 5 PHÒNG BAN</h2>
+            <div class="process-flow">
+                <div class="process-step">🎨 Phòng Thiết Kế</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">🖨️ Phòng In</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">⚒️ Phòng Gia Công</div>
+                <div class="process-arrow">→</div>
+                <div class="process-step">🚚 Giao Nhận</div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <div class="process-step" style="background: rgba(231, 76, 60, 0.15); border-color: #e74c3c;">💼 Phòng Kế Toán & Điều Phối</div>
+                <p style="margin-top: 20px; font-size: 1.3em; font-weight: 700; color: #2c3e50;">(Trung tâm quản lý toàn bộ quy trình)</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Design Department - Main Tasks -->
+        <div class="slide department-slide">
+            <h2>🧩 1. PHÒNG THIẾT KẾ</h2>
+            
+            <div class="content-section">
+                <div class="emoji-header">✅ Nhiệm vụ chính</div>
+                <ul>
+                    <li>Nhận thông tin đơn hàng từ bộ phận kinh doanh, kế toán hoặc khách hàng.</li>
+                    <li>Thiết kế nhận file dựa trên yêu cầu khách hàng (kích thước, màu sắc, bleed...).</li>
+                    <li>Gửi bản test cho khách hàng duyệt qua Zalo/Email.</li>
+                    <li>Khi khách duyệt xong:
+                        <ul class="indent">
+                            <li>Lưu file gốc (.ai, .psd, .indd…)</li>
+                            <li>Tạo bản in sẵn sàng (PDF, đủ bleed, ốc bế, ốc xén)</li>
+                            <li>Chuyển kèm thông số kỹ thuật cho Phòng In.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <div class="emoji-header">🤝 Trao đổi & tư vấn khách hàng:</div>
+                <ul>
+                    <li>Khi khách hàng gửi file trực tiếp qua zalo hoặc email phải trả lời xác nhận đã nhận file.</li>
+                    <li>Giải thích cho khách về quy cách in, chất liệu, màu sắc.</li>
+                    <li>Nếu khách chưa rõ hoặc không hiểu, có trách nhiệm tư vấn để khách chọn phương án in tối ưu về chất lượng và chi phí.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: Design Department - Process -->
+        <div class="slide process-slide">
+            <h2>🧩 1. PHÒNG THIẾT KẾ (tiếp)</h2>
+            
+            <div class="two-column">
+                <div class="content-section">
+                    <div class="emoji-header">🧭 Giao việc</div>
+                    <ul>
+                        <li><span class="bold">Người giao:</span> Kinh doanh hoặc Quản lý đơn hàng</li>
+                        <li><span class="bold">Người nhận:</span> Nhân viên được phân công</li>
+                        <li><span class="bold">Hình thức:</span> Giao việc trên hệ thống (hoặc bằng mẫu phân công có đơn hàng)</li>
+                        <li><span class="bold">Deadline</span> rõ ràng cho từng thiết kế</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <div class="emoji-header">📝 Kết quả đầu ra</div>
+                    <ul>
+                        <li>01 file PDF để in</li>
+                        <li>Thông tin kỹ thuật: Kích thước thành phẩm, số màu, định dạng giấy, loại gia công, thời gian lấy hàng.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content-section full-width">
+                <p class="highlight">* Phải sát sao và kết hợp chặt chẽ với phòng in để duyệt bản mẫu cũng như kiểm tra đơn hàng đã đúng với yêu cầu của khách hàng chưa. Nếu không kiểm tra và duyệt kỹ dẫn đến tình trạng in sai hỏng thì sẽ bị chịu trách nhiệm hoàn toàn với đơn hàng.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Design Department - Management -->
+        <div class="slide kpi-slide">
+            <h2>🧩 1. PHÒNG THIẾT KẾ - Người phụ trách</h2>
+            
+            <div class="two-column">
+                <div class="content-section">
+                    <div class="emoji-header">👨‍💼 Vai trò:</div>
+                    <ul>
+                        <li>Chịu trách nhiệm phân công thiết kế hợp lý, đảm bảo deadline từng đơn.</li>
+                        <li>Kiểm duyệt 100% file trước khi gửi khách và trước khi chuyển cho phòng in.</li>
+                        <li>Đảm bảo các chỉ số KPI: tỷ lệ duyệt ngay lần 1, thời gian hoàn thành, lỗi file in.</li>
+                        <li>Tổ chức trao đổi hàng ngày với thành viên để giải quyết nhanh vướng mắc kỹ thuật.</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <div class="emoji-header">💰 Thưởng – phạt:</div>
+                    <ul>
+                        <li><span class="bold">Thưởng:</span> Nếu KPI tháng đạt ≥ 95%, thưởng 10% lương cơ bản</li>
+                        <li><span class="bold">Phạt:</span> Nếu lỗi file > 5% hoặc đơn hàng bị khách trả lại do lỗi thiết kế → trừ 10% thưởng tháng.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Printing Department -->
+        <div class="slide department-slide">
+            <h2>🧩 2. PHÒNG IN</h2>
+            
+            <div class="content-section">
+                <div class="emoji-header">✅ Nhiệm vụ chính</div>
+                <ul>
+                    <li>Kiểm tra kỹ file nhận được:
+                        <ul class="indent">
+                            <li>Định dạng chuẩn in</li>
+                            <li>Kiểm tra hiệu ứng, font chữ, Cách bình bản có đúng không </li>
+                            <li>Kích thước file, bleed, ốc xén, ốc bế </li>
+                        </ul>
+                    </li>
+                    <li>Lên lịch in: lựa chọn máy in phù hợp
+                        <ul class="indent">
+                            <li>Máy Konica C12000: In màu test với đơn hàng số lượng nhiều</li>
+				<li>Máy Konica C7090: In test những đơn lẻ trên giấy</li>
+				<li>Máy Konica 6085: in màu tiết kiệm chi phí với những bài giá rẻ, ít mực</li>
+                            <li>Máy Ricoh: Chuyên in trên các chất liệu giấy decal </li>
+                            <li>Máy Fuji: In lợi khổ 32x40cm, in decal vỡ, bạc và các loại giấy khó in</li>
+                        </ul>
+                    </li>
+                    <li>In đúng số lượng và chất liệu được yêu cầu</li>
+		    <li>In bám màu theo mẫu (nếu có) hoặc phải in giống màu màn hình nhất có thể</li>
+		    <li>Luôn theo dõi sản phẩm in trong quá trình in có nhảy màu hay có lỗi do máy in hay không?</li>	
+                    <li>Bàn giao thành phẩm in cho phòng Gia công</li>		    
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <p class="highlight">Phải sát sao và kết hợp chặt chẽ với phòng thiết kế để duyệt bản mẫu cũng như in theo mẫu màu của khách, kiểm tra đơn hàng đã in ra đúng với yêu cầu của khách hàng về chất liệu, số lượng, màu sắc, quy cách chưa. Nếu không kiểm tra và in mẫu cho thiết kế duyệt dẫn đến tình trạng in sai hỏng thì sẽ bị chịu trách nhiệm hoàn toàn với đơn hàng.</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Printing Department - Process -->
+        <div class="slide process-slide">
+            <h2>🧩 2. PHÒNG IN (tiếp)</h2>
+            
+            <div class="two-column">
+                <div class="content-section">
+                    <div class="emoji-header">🧭 Giao việc</div>
+                    <ul>
+                        <li><span class="bold">Người giao:</span> Phòng Thiết kế</li>
+                        <li><span class="bold">Người nhận:</span> Quản lý máy in / thợ in chính</li>
+                        <li><span class="bold">Hình thức:</span> File + phiếu in (ghi rõ: số lượng, loại giấy, máy in đề xuất)</li>
+                        <li><span class="bold">Thời gian hoàn thành:</span> Theo lịch sản xuất</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <div class="emoji-header">📝 Kết quả đầu ra</div>
+                    <ul>
+                        <li>Thành phẩm in đúng kỹ thuật chất liệu giấy, quy cách in</li>
+			<li>Thành phẩm in phải đảm bảo màu sắc</li>
+                        <li>Báo cáo sản lượng in (nếu có)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content-section full-width">
+                <div class="emoji-header">👨‍💼 Phòng In – Người phụ trách</div>
+                <div class="two-column">
+                    <div>
+                        <p class="bold">Vai trò:</p>
+                        <ul>
+                            <li>Chịu trách nhiệm phân công thiết kế cho các máy, đảm bảo deadline từng đơn.</li>
+                            <li>Kiểm duyệt 100% file trước khi in và sản phẩm sau in khi chuyển cho phòng gia công.</li>
+                            <li>Đảm bảo các chỉ số KPI: tỷ lệ in test cho khách duyệt ngay lần 1, thời gian hoàn thành, lỗi file in.</li>
+                            <li>Tổ chức trao đổi hàng ngày với thành viên để giải quyết nhanh vướng mắc kỹ thuật.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="bold">💰 Thưởng – phạt:</p>
+                        <ul>
+                            <li><span class="bold">Thưởng:</span> Nếu KPI tháng đạt ≥ 95%, thưởng 10% lương cơ bản</li>
+                            <li><span class="bold">Phạt:</span> Nếu lỗi file > 5% hoặc đơn hàng bị khách trả lại do lỗi in → trừ 10% thưởng tháng.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Post-processing Department -->
+        <div class="slide kpi-slide">
+            <h2>🧩 3. PHÒNG GIA CÔNG</h2>
+            
+            <div class="content-section">
+                <div class="emoji-header">✅ Nhiệm vụ chính</div>
+                <ul>
+                    <li>Nhận sản phẩm in từ phòng In</li>
+                    <li>Thực hiện các công đoạn: Cán màng, bế, xén, gấp, ghim, khoan lỗ, gân, ……</li>
+                    <li>Kiểm tra kỹ thuật sau gia công</li>
+                    <li>Đóng gói sản phẩm, bàn giao đầy đủ số lượng theo lệnh của đơn hàng cho bộ phận giao hàng.</li>
+                </ul>
+                <p class="highlight">Yêu cầu giao đủ số lượng, đảm bảo chất lượng, đúng quy cách gia công theo lệnh in. Kiểm tra thật kỹ trước khi giao cho bộ phận giao hàng.</p>
+            </div>
+
+            <div class="two-column">
+                <div class="content-section">
+                    <div class="emoji-header">🧭 Giao việc</div>
+                    <ul>
+                        <li><span class="bold">Người giao:</span> Phòng In</li>
+                        <li><span class="bold">Người nhận:</span> Tổ trưởng gia công hoặc người phụ trách</li>
+                        <li><span class="bold">Hình thức:</span> Theo bảng hướng dẫn kỹ thuật nếu có</li>
+                        <li><span class="bold">Yêu cầu</span> rõ về loại gia công, thứ tự thao tác</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <div class="emoji-header">📝 Kết quả đầu ra</div>
+                    <ul>
+                        <li>Thành phẩm hoàn thiện đúng yêu cầu</li>
+                        <li>Sản phẩm đóng gói sẵn sàng bàn giao</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Post-processing Management -->
+        <div class="slide accounting-slide">
+            <h2>🧩 3. PHÒNG GIA CÔNG - Người phụ trách</h2>
+            
+            <div class="two-column">
+                <div class="content-section">
+                    <div class="emoji-header">👨‍💼 Vai trò:</div>
+                    <ul>
+                        <li>Lập kế hoạch gia công phù hợp với tiến độ giao hàng.</li>
+                        <li>Kiểm tra kỹ 100% thành phẩm trước đóng gói.</li>
+                        <li>Đảm bảo đúng kỹ thuật, không để sản phẩm lỗi, thiếu, hỏng.</li>
+                        <li>Phân công công việc đều cho các thành viên.</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <div class="emoji-header">💰 Thưởng – phạt:</div>
+                    <ul>
+                        <li><span class="bold">Thưởng:</span> Nếu sản phẩm đạt chuẩn ≥ 95%, giao đúng tiến độ ≥ 95%, thưởng 10% lương; nếu giao trước hạn ≥ 20% đơn, thưởng thêm 5%.</li>
+                        <li><span class="bold">Phạt:</span> Nếu hàng lỗi > 5% hoặc giao trễ > 5% đơn hàng, trừ 10% thưởng.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Delivery Department -->
+        <div class="slide department-slide">
+            <h2>🧩 4. GIAO NHẬN</h2>
+            
+            <div class="content-section">
+                <div class="emoji-header">✅ Nhiệm vụ chính</div>
+                <ul>
+                    <li>Đối chiếu hàng đã gia công xong đã đủ đơn hàng của khách chưa</li>
+                    <li>Đối chiếu lại với đơn hàng (số lượng, loại giấy, kỹ thuật in, gia công)</li>
+                    <li>Lập phiếu bàn giao hoặc hóa đơn</li>
+                    <li>Bàn giao cho khách hàng và gọi ship cho khách hàng, chụp ảnh gửi khách hàng trước khi gửi hàng</li>
+                </ul>
+                <p class="highlight">Yêu cầu kiểm nắm và kiểm soát được tất cả các đơn hàng trong ngày kết hợp với bộ phận kế toán để giao hàng cho khách hàng đúng, đủ, không được thiếu sót.</p>
+            </div>
+
+            <div class="two-column">
+                <div class="content-section">
+                    <div class="emoji-header">🧭 Giao việc</div>
+                    <ul>
+                        <li><span class="bold">Người giao:</span> Phòng Gia công</li>
+                        <li><span class="bold">Người nhận:</span> Nhân viên giao nhận</li>
+                        <li><span class="bold">Hình thức:</span> Theo danh sách giao hàng và bảng kê kỹ thuật</li>
+                        <li><span class="bold">Ghi nhận:</span> Ngày bàn giao, người giao – người nhận</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <div class="emoji-header">📝 Kết quả đầu ra</div>
+                    <ul>
+                        <li>Phiếu giao hàng, hóa đơn (nếu có)</li>
+                        <li>Đơn hàng sẵn sàng giao đến khách hàng</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Delivery Department - Management -->
+        <div class="slide process-slide">
+            <h2>🧩 4. GIAO NHẬN - Người phụ trách</h2>
+            
+            <div class="two-column">
+                <div class="content-section">
+                    <div class="emoji-header">👨‍💼 Vai trò:</div>
+                    <ul>
+                        <li>Điều phối lộ trình giao hàng tối ưu.</li>
+                        <li>Kiểm tra hàng trước khi giao (đúng số lượng, loại sản phẩm).</li>
+                        <li>Ghi nhận đầy đủ phiếu giao hàng, ký nhận, chụp ảnh.</li>
+                        <li>Xử lý sự cố giao hàng trong vòng 15 phút.</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <div class="emoji-header">💰 Thưởng – phạt:</div>
+                    <ul>
+                        <li><span class="bold">Thưởng:</span> Nếu giao đúng giờ ≥ 95% và đúng/đủ 100%, thưởng 10% lương; nếu nhận được ≥ 3 phản hồi tốt từ khách/tháng, thưởng thêm 5%.</li>
+                        <li><span class="bold">Phạt:</span> Giao thiếu hoặc nhầm hàng → trừ 10% thưởng</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Accounting Department Part 1 -->
+        <div class="slide accounting-slide">
+            <h2>🧩 5. PHÒNG KẾ TOÁN</h2>
+            
+            <div class="content-section">
+                <div class="emoji-header">✅ MỤC TIÊU CHÍNH</div>
+                <p style="font-size: 1.2em; font-weight: 700;">Đóng vai trò trung tâm tiếp nhận – phản hồi – xử lý thông tin liên quan đến đơn hàng và khách hàng. Vừa làm kế toán công nợ, vừa hỗ trợ vận hành xuyên suốt từ tiếp nhận đơn đến khi giao hàng.</p>
+            </div>
+
+            <div class="content-section">
+                <div class="emoji-header">1. Tiếp nhận đơn hàng từ khách hàng</div>
+                <p class="bold">📥 Nguồn tiếp nhận:</p>
+                <ul>
+                    <li>Tin nhắn từ Zalo nhóm/ Zalo cá nhân</li>
+                    <li>Email của công ty</li>
+                    <li>Biểu mẫu từ website (Google Form hoặc form phần mềm)</li>
+                </ul>
+                <p class="highlight">Phải nắm được tất cả các đơn hàng trong ngày để có thể phản hồi và trả lời tất cả các khách hàng.</p>
+                
+                <p class="bold">📌 Công việc:</p>
+                <ul>
+                    <li>Ghi lại thông tin khách hàng: tên, SĐT, email, Zalo</li>
+                    <li>Nhập đơn hàng vào phần mềm nội bộ</li>
+                    <li>Ghi đầy đủ quy cách chất liệu, số lượng, kích thước....</li>                   
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 13: Accounting Department Part 2 -->
+        <div class="slide kpi-slide">
+            <h2>🧩 5. PHÒNG KẾ TOÁN (tiếp)</h2>
+            
+            <div class="content-section">
+                <div class="emoji-header">2. Phản hồi khách hàng</div>
+                <p class="bold">🔁 Hình thức:</p>
+                <ul>
+                    <li> Chat Zalo, điện thoại, email </li>
+                    <li>Gửi Email / Zalo kèm hình ảnh sản phẩm, báo giá, hóa đơn</li>
+                </ul>
+                
+                <p class="bold">📌 Công việc:</p>
+                <ul>
+                    <li>Trả lời câu hỏi về:
+                        <ul class="indent">
+                            <li>Tiến độ xử lý đơn hàng</li>
+                            <li>Báo giá từng hạng mục</li>
+                            <li>Hóa đơn điện tử</li>
+                        </ul>
+                    </li>
+                    <li>Gửi các tài liệu:
+                        <ul class="indent">
+                            <li>File thiết kế cuối (nếu được phép)</li>
+                            <li>Hình ảnh sản phẩm</li>
+                            <li>Hóa đơn, phiếu giao hàng</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <div class="emoji-header">3. Tạo công nợ & xuất hóa đơn</div>
+                <p class="bold">📌 Công việc:</p>
+                <ul>
+                    <li>Nhập thông tin thanh toán:
+                        <ul class="indent">
+                            <li>Tổng tiền, đã thanh toán, còn lại</li>
+                        </ul>
+                    </li>
+                    <li>Theo dõi hạn thanh toán</li>
+                    <li>Xuất hóa đơn (thủ công hoặc tích hợp hệ thống hóa đơn điện tử)</li>
+                </ul>
+                
+                <p class="bold">📋 Đối chiếu:</p>
+                <ul>
+                    <li>Kiểm tra thông số đơn hàng với thiết kế, in, gia công</li>
+                    <li>Kiểm tra số lượng thực tế sau sản xuất (với kho / giao hàng)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Accounting Department Part 3 -->
+        <div class="slide department-slide">
+            <h2>🧩 5. PHÒNG KẾ TOÁN (tiếp)</h2>
+            
+            <div class="content-section">
+                <div class="emoji-header">4. Giao tiếp & điều phối giữa các phòng ban</div>
+                <p class="bold">📌 Công việc:</p>
+                <ul>
+                    <li>Gửi yêu cầu kỹ thuật từ khách cho phòng thiết kế</li>
+                    <li>Cập nhật lịch hẹn giao hàng cho phòng in / gia công</li>
+                    <li>Thông báo điều chỉnh khẩn cấp từ khách (mà không cần khách phải gọi điện)</li>
+                </ul>
+                <p class="bold">✅ Mục tiêu:</p>
+                <ul>
+                    <li>Truyền thông tin đúng – đủ – nhanh</li>
+                    <li>Tránh khách hàng phải chờ chuyển máy hoặc liên hệ nhiều người</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <div class="emoji-header">5. Theo dõi tiến độ đơn hàng</div>
+                <p class="bold">📌 Công việc:</p>
+                <ul>
+                    <li>Kiểm tra trạng thái đơn hàng theo từng giai đoạn:
+                        <ul class="indent">
+                            <li>Thiết kế → In → Gia công → Bàn giao</li>
+                        </ul>
+                    </li>
+                    <li>Ghi nhận tiến độ thực hiện và phản hồi khách hàng theo thời gian thực</li>
+                    <li>Gắn màu trạng thái đơn hàng (chờ, đang xử lý, in xong, hoàn tất…)</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <div class="emoji-header">6. Lưu trữ & tổng hợp dữ liệu</div>
+                <p class="bold">📌 Công việc:</p>
+                <ul>
+                    <li>Lưu toàn bộ lịch sử chat / đơn hàng theo khách</li>
+                    <li>Lập báo cáo:
+                        <ul class="indent">
+                            <li>Danh sách đơn hàng theo ngày / tuần / tháng</li>
+                            <li>Doanh thu / công nợ khách hàng</li>
+                            <li>Thời gian phản hồi trung bình</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 15: Accounting Department Final -->
+        <div class="slide overview-slide">
+            <h2>🧩 5. PHÒNG KẾ TOÁN (tiếp)</h2>
+            
+            <div class="content-section">
+                <div class="emoji-header">7. Báo cáo & hỗ trợ ban giám đốc</div>
+                <p class="bold">📌 Công việc:</p>
+                <ul>
+                    <li>Trích xuất nhanh danh sách đơn hàng theo tiêu chí (ngày, khách, trạng thái…)</li>
+                    <li>Hỗ trợ lọc khách tiềm năng, khách cũ để phục vụ chăm sóc lại</li>
+                    <li>Gửi thông tin hỗ trợ khi có khiếu nại hoặc yêu cầu gấp từ cấp trên</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <div class="emoji-header">Phòng Kế Toán & Điều Phối – Người phụ trách</div>
+                <div class="two-column">
+                    <div>
+                        <p class="bold">👨‍💼 Vai trò:</p>
+                        <ul>
+                            <li>Quản lý luồng thông tin giữa khách hàng và các phòng ban.</li>
+                            <li>Nhập đơn hàng chính xác và nhanh chóng.</li>
+                            <li>Theo dõi công nợ, đảm bảo thu đúng hạn.</li>
+                            <li>Báo cáo tiến độ đơn hàng hằng ngày cho ban giám đốc.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="bold">💰 Thưởng – phạt:</p>
+                        <ul>
+                            <li><span class="bold">Thưởng:</span> Nếu nhập đơn đúng và đủ thông tin 95%, phản hồi khách ≤ 5 phút ≥ 95% trường hợp, thưởng 15% lương; nếu thu công nợ đúng hạn ≥ 98%, thưởng thêm 5%.</li>
+                            <li><span class="bold">Phạt:</span> Để sai thông tin đơn hoặc để khách phải phản ánh nhiều hơn 5 lần/tháng → trừ 10% thưởng.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="previousSlide()">◀ Trước</button>
+            <button class="nav-btn" onclick="nextSlide()">Tiếp ▶</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            if (!startX || !startY) return;
+
+            let endX = e.changedTouches[0].clientX;
+            let endY = e.changedTouches[0].clientY;
+
+            let diffX = startX - endX;
+            let diffY = startY - endY;
+
+            // Only handle horizontal swipes that are longer than vertical
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    nextSlide(); // Swipe left = next slide
+                } else {
+                    previousSlide(); // Swipe right = previous slide
+                }
+            }
+
+            startX = 0;
+            startY = 0;
+        });
+    </script>
+</body>
+</html>
